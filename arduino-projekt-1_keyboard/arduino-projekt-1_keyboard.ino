@@ -1,3 +1,11 @@
+/*
+* Name: Ardunio Projekt 1 (Keyboard)
+* Author: Dominick Solmaz
+* Date: 2026-01-26
+* Description: This project is a form of portable mini keyboard. It has 8 buttons corresponding the "white keys" on a piano (C5-C6).
+* It has a VS1053 sd-card that stores the 
+*/
+
 #include <SPI.h>
 #include <Adafruit_VS1053.h>
 #include <SD.h>
@@ -16,9 +24,9 @@ Adafruit_VS1053_FilePlayer musicPlayer =
   // create shield-example object!
   Adafruit_VS1053_FilePlayer(SHIELD_RESET, SHIELD_CS, SHIELD_DCS, DREQ, CARDCS);
 
-const int keys[8] = {2, 10, 4, 5, 6, 7, 8, 9};
+const int keys[8] = {2, 5, 8, 9, A4, A0, A1, A2};
 
-const char* notePitches[8] = {"/C4.wav", "/D4.wav", "/E4.wav", "/F4.wav", "/G4.wav", "/A4.wav", "/B4.wav", "/C5.wav"};
+const char* notePitches[8] = {"/C5.wav", "/D5.wav", "/E5.wav", "/F5.wav", "/G5.wav", "/A5.wav", "/B5.wav", "/C6.wav"};
 
 bool lastState[8];
 
@@ -49,7 +57,7 @@ void setup() {
   printDirectory(SD.open("/"), 0);
   
   // Set volume for left, right channels. lower numbers == louder volume!
-  musicPlayer.setVolume(0, 0);
+  musicPlayer.setVolume(30, 30);
 
   /***** Two interrupt options! *******/ 
   // This option uses timer0, this means timer1 & t2 are not required
