@@ -16,11 +16,9 @@ Adafruit_VS1053_FilePlayer musicPlayer =
   // create shield-example object!
   Adafruit_VS1053_FilePlayer(SHIELD_RESET, SHIELD_CS, SHIELD_DCS, DREQ, CARDCS);
 
-const int buzzer = 10;
-
 const int keys[8] = {2, 10, 4, 5, 6, 7, 8, 9};
 
-const int notePitches[8] = {130.81, 146.83, 164.81, 174.61, 196.00, 220.00, 246.94, 261.63};
+const char* notePitches[8] = {"/C4.wav", "/D4.wav", "/E4.wav", "/F4.wav", "/G4.wav", "/A4.wav", "/B4.wav", "/C5.wav"};
 
 bool lastState[8];
 
@@ -46,8 +44,8 @@ void setup() {
     while (1);  // don't do anything more
   }
   Serial.println("SD OK!");
-  
-  // list files
+
+    // list files
   printDirectory(SD.open("/"), 0);
   
   // Set volume for left, right channels. lower numbers == louder volume!
@@ -64,31 +62,13 @@ void setup() {
   // that's Digital #2 or #3
   // See http://arduino.cc/en/Reference/attachInterrupt for other pins
   // *** This method is preferred
-  if (! musicPlayer.useInterrupt(VS1053_FILEPLAYER_PIN_INT))
+  if (! musicPlayer.useInterrupt(VS1053_FILEPLAYER_PIN_INT)) {
     Serial.println(F("DREQ pin is not an interrupt pin"));
+  }
 }
 
 void loop() {
-  // Alternately, we can just play an entire file at once
-  // This doesn't happen in the background, instead, the entire
-  // file is played and the program will continue when it's done!
-  musicPlayer.playFullFile("/dracula.mp3");
 
-  // Start playing a file, then we can do stuff while waiting for it to finish
-  if (! musicPlayer.startPlayingFile("/dracula.mp3")) {
-    Serial.println("Could not open file dracula.mp3");
-    while (1);
-  }
-  Serial.println(F("Started playing"));
-
-  while (musicPlayer.playingMusic) {
-    // file is now playing in the 'background' so now's a good time
-    // to do something else like handling LEDs or buttons :)
-    Serial.print(".");
-    delay(1000);
-  }
-  Serial.println("Done playing music");
-/*
   for(int i = 0; i < 8; i++) {
 
     bool now = digitalRead(keys[i]);
@@ -96,17 +76,11 @@ void loop() {
     if (now != lastState[i]) {
 
       if (now == LOW) {
-        tone(buzzer, notePitches[i]);
+        musicPlayer.startPlayingFile(notePitches[i]);
       }
-
-      if (now == HIGH) {
-        noTone(buzzer);
-      }
-
       lastState[i] = now;
     }
   }
-*/
 }
 
 /// File listing helper
