@@ -10,7 +10,7 @@
 #include <Adafruit_VS1053.h>
 #include <SD.h>
 
-// These are the pins used for the music maker shield
+// These are the pins used for the music maker shield              ,
 #define SHIELD_RESET  -1      // VS1053 reset pin (unused!)
 #define SHIELD_CS     7      // VS1053 chip select pin (output)
 #define SHIELD_DCS    6      // VS1053 Data/command select pin (output)
@@ -24,7 +24,7 @@ Adafruit_VS1053_FilePlayer musicPlayer =
   // create shield-example object!
   Adafruit_VS1053_FilePlayer(SHIELD_RESET, SHIELD_CS, SHIELD_DCS, DREQ, CARDCS);
 
-const int keys[8] = {2, 5, 8, 9, A4, A0, A1, A2};
+const int keys[8] = {2, 5, 8, 9, A3, A0, A1, A2};
 
 const char* notePitches[8] = {"/C5.wav", "/D5.wav", "/E5.wav", "/F5.wav", "/G5.wav", "/A5.wav", "/B5.wav", "/C6.wav"};
 
@@ -57,7 +57,7 @@ void setup() {
   printDirectory(SD.open("/"), 0);
   
   // Set volume for left, right channels. lower numbers == louder volume!
-  musicPlayer.setVolume(30, 30);
+  musicPlayer.setVolume(0, 0);
 
   /***** Two interrupt options! *******/ 
   // This option uses timer0, this means timer1 & t2 are not required
